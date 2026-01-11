@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>AS • Portfolio</title>
+<style>
+    :root{
+        /* expanded palette: deep/navy -> indigo -> royal -> violet -> periwinkle -> sapphire/cyan */
+        --bg1:#050218; --bg2:#120032; --bg3:#2f0b6a; --bg4:#5b21c9; --bg5:#8b5cf6; --bg6:#28a7ff;
+        --card: rgba(14,10,24,0.72);
+        --box: linear-gradient(180deg, rgba(18,8,42,0.82), rgba(12,6,30,0.82));
+        --accent:#ffffff;
+        --maxw:980px;
+    }
+    *{box-sizing:border-box;font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;}
+    body{margin:0;min-height:100vh;background:
+        radial-gradient(circle at 10% 20%, rgba(139,92,246,0.12), transparent 12%),
+        radial-gradient(circle at 90% 80%, rgba(40,167,255,0.08), transparent 18%),
+        linear-gradient(120deg,var(--bg1) 0%,var(--bg2) 18%,var(--bg3) 36%,var(--bg4) 56%,var(--bg5) 78%,var(--bg6) 100%);
+        color:var(--accent);display:flex;align-items:center;justify-content:center;padding:32px;}
+    .wrap{width:100%;max-width:var(--maxw);background:var(--card);border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,0.6);overflow:hidden}
+    header{display:flex;align-items:center;gap:16px;padding:18px 22px;border-bottom:1px solid rgba(255,255,255,0.06)}
+    .logo{width:54px;height:54px;border-radius:8px;background:linear-gradient(135deg,var(--bg5),var(--bg4),var(--bg3));display:flex;align-items:center;justify-content:center;color:var(--accent);font-weight:800;font-size:20px}
+    h1{margin:0;font-size:18px;font-weight:800;color:var(--accent)}
+    nav{display:flex;gap:8px;margin-left:auto;padding-right:10px}
+    .tab{background:transparent;border:0;padding:10px 14px;border-radius:8px;color:var(--accent);font-weight:700;cursor:pointer;display:flex;gap:8px;align-items:center}
+    .tab.locked::after{content:"🔒";font-size:12px;opacity:0.8;margin-left:6px}
+    .tab.active{background:rgba(255,255,255,0.06)}
+    main{padding:22px;min-height:480px;display:flex;gap:18px}
+    .left{flex:1}
+    .panel{background:var(--box);padding:16px;border-radius:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.03)}
+    .controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+    input[type="file"]{display:block}
+    textarea{width:100%;min-height:100px;border-radius:8px;padding:10px;border:1px solid rgba(255,255,255,0.06);font-size:14px;background:transparent;color:var(--accent)}
+    .entries{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+    .entry{background:rgba(6,4,14,0.8);padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);display:flex;gap:12px;align-items:flex-start}
+    .entry img{max-width:160px;border-radius:8px}
+    .btn{background:linear-gradient(90deg,var(--bg4),var(--bg5),var(--bg6));color:var(--accent);padding:8px 12px;border-radius:8px;border:0;cursor:pointer;font-weight:700}
+    .small{padding:6px 8px;font-size:13px}
+    .right{width:320px}
+    .muted{color:rgba(255,255,255,0.9)}
+    footer{padding:14px 22px;border-top:1px solid rgba(255,255,255,0.04);font-size:13px;color:rgba(255,255,255,0.9)}
+    .inline{display:flex;gap:8px;align-items:center}
+    pre{background:#071025;color:#e6f0ff;overflow:auto;padding:12px;border-radius:8px;margin:0}
+
+    h2,h3{font-weight:800;color:var(--accent);margin:0 0 8px 0}
+</style>
+</head>
+<body>
+<div class="wrap" role="application">
+    <header>
+        <div class="logo">AS</div>
+        <div>
+            <h1>AS • Portfolio</h1>
+            <div class="muted">Boarding school application — Graded & Creative works</div>
+        </div>
+        <nav>
+            <button class="tab active" data-tab="home">Home</button>
+            <button class="tab locked" data-tab="graded">Graded Works</button>
+            <button class="tab locked" data-tab="creative">Creative Works</button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="left">
+            <div id="contentHome" class="panel">
+                <h2>Welcome</h2>
+                <p class="muted">Welcome — explore your Graded or Creative works. Add short notes, upload images, or import a dataset. Everything stays on this device.</p>
+                <div style="display:flex;gap:8px;margin-top:12px">
+                    <button class="btn" onclick="showTab('graded')">Go to Graded Works</button>
+                    <button class="btn" onclick="showTab('creative')">Go to Creative Works</button>
+                </div>
+                <hr style="margin:18px 0">
+                <h3>Aziza's Interactive Code</h3>
+                <p class="muted">Here is a sample of the code used to create this interactive experience.</p>
+
+int main(){
+   function handleConvSubmit(){
+    const inp = document.getElementById('convInput'); const v = inp.value.trim(); if(!v) return; appendConvMessage('user', v); convAnswers.push(v); inp.value='';
+    const stepIndex = convStep; convStep++;
+    if(stepIndex === 0){
+        // user just gave their name — friendly reply + name fun fact
+        appendConvMessage('bot', `Hey ${v}, nice to meet you! 😊`);
+        appendConvMessage('bot', nameFunFact(v));
+        // ask next question
+        appendConvMessage('bot', convQuestions[1]);
+        document.getElementById('convInput').focus();
+    }else if(stepIndex === 1){
+        // user answered favorite color(s)
+        const colorRaw = v.split(',')[0].trim();
+        const color = colorRaw.toLowerCase();
+        const fact = colorFacts[color] || "Colors can influence mood — interesting stuff!";
+        const name = convAnswers[0] || '';
+        appendConvMessage('bot', `${colorRaw} — that's cool, ${name}! ${fact} ✨`);
+        appendConvMessage('bot', 'Thanks for sharing — I reset the chat so you can try again.');
+        // reset after short pause so user can run again
+        setTimeout(()=>{ startConversation(); }, 6000);
+}</pre>
+                <div style="margin-top:10px;display:flex;gap:8px;flex-direction:column;align-items:flex-start">
+                    <div style="display:flex;gap:8px;align-items:center;width:100%">
+                        <button class="btn small" onclick="downloadCpp()">Download C++ Example</button>
+                            <span class="muted" style="margin-left:8px">Enter values below.</span>
+                        </div>
+                        <div id="convArea" style="display:flex;flex-direction:column;gap:8px;width:100%">
+                            <div id="convMessages" style="width:100%;max-height:200px;overflow:auto;padding:8px;border-radius:8px;background:rgba(0,0,0,0.12)"></div>
+                            <div style="display:flex;gap:8px">
+                                <input id="convInput" placeholder="Type your answer here" style="flex:1;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--accent)">
+                                <button id="convSubmit" class="btn small">Send</button>
+                            </div>
+                        </div>
+                </div>
+                <!-- Interaction happens in the conversation area below; output box removed -->
+            </div>
+
+            <div id="contentGraded" class="panel" style="display:none">
+                <h2>Graded Works</h2>
+                <div class="controls">
+                    <input id="fileGraded" type="file" accept="image/*" style="display:none" onchange="handleFile(event,'graded')">
+                    <button class="btn small" onclick="document.getElementById('fileGraded').click()">Upload Image</button>
+                    <input id="datasetGraded" type="file" accept="application/json" style="display:none" onchange="handleDataset(event,'graded')">
+                    <button class="btn small" onclick="document.getElementById('datasetGraded').click()">Import Dataset</button>
+                </div>
+                <textarea id="txtGraded" placeholder="Add notes or descriptions for graded works"></textarea>
+                <div style="margin-top:8px">
+                    <button class="btn small" onclick="addText('graded')">Save Text</button>
+                </div>
+                <div class="entries" id="entries_graded"></div>
+            </div>
+
+            <div id="contentCreative" class="panel" style="display:none">
+                <h2>Creative Works</h2>
+                <div class="controls">
+                    <input id="fileCreative" type="file" accept="image/*" style="display:none" onchange="handleFile(event,'creative')">
+                    <button class="btn small" onclick="document.getElementById('fileCreative').click()">Upload Image</button>
+                    <input id="datasetCreative" type="file" accept="application/json" style="display:none" onchange="handleDataset(event,'creative')">
+                    <button class="btn small" onclick="document.getElementById('datasetCreative').click()">Import Dataset</button>
+                </div>
+                <textarea id="txtCreative" placeholder="Describe your creative pieces"></textarea>
+                <div style="margin-top:8px">
+                    <button class="btn small" onclick="addText('creative')">Save Text</button>
+                </div>
+                <div class="entries" id="entries_creative"></div>
+            </div>
+        </section>
+
+        <aside class="right">
+            <div class="panel">
+                <h3>Notes</h3>
+                <p class="muted">Add images and text for each tab. Entries are stored in your browser's storage and remain private to this device.</p>
+                <p class="muted">The password is my last name with the first letter capitalized.</p>
+            </div>
+        </aside>
+    </main>
+
+    <footer>AS Portfolio • Professional, colorful design</footer>
+</div>
+
+<script>
+/* Hidden password protection: no visible UI. Set/remove passwords from console with
+   `setHiddenPassword(name, pwd)` and `clearHiddenPassword(name)`. */
+async function sha256Hex(str){ const enc = new TextEncoder().encode(str); const buf = await crypto.subtle.digest('SHA-256', enc); return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join(''); }
+
+window.setHiddenPassword = async function(name, pwd){ if(!name||!pwd) return console.error('name and pwd required'); const h = await sha256Hex(pwd); localStorage.setItem('pw_'+name, h); console.log('Hidden password set for', name); };
+window.clearHiddenPassword = function(name){ localStorage.removeItem('pw_'+name); console.log('Hidden password cleared for', name); };
+window.isProtected = function(name){ return !!localStorage.getItem('pw_'+name); };
+
+async function promptPassword(name){ const p = prompt('Enter password:'); if(p===null) return false; const h = await sha256Hex(p); return h === localStorage.getItem('pw_'+name); }
+
+function tabButtonByName(name){ return document.querySelector('.tab[data-tab="'+name+'"]'); }
+async function showTab(name){
+    if(name==='home'){ activateTab('home'); return; }
+    // only prompt if a password exists; otherwise block silently
+    if(localStorage.getItem('pw_'+name)){
+        const ok = await promptPassword(name);
+        if(ok) activateTab(name);
+    }
+}
+
+function activateTab(name){
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    const btn = tabButtonByName(name) || document.querySelector('.tab[data-tab="home"]');
+    if(btn) btn.classList.add('active');
+    document.getElementById('contentHome').style.display = name==='home' ? 'block' : 'none';
+    document.getElementById('contentGraded').style.display = name==='graded' ? 'block' : 'none';
+    document.getElementById('contentCreative').style.display = name==='creative' ? 'block' : 'none';
+    if(name!=='home') loadEntries(name);
+}
+
+function loadEntries(tab){ const container = document.getElementById('entries_'+tab); container.innerHTML=''; const raw = localStorage.getItem('entries_'+tab); if(!raw) return; try{ JSON.parse(raw).forEach((e,i)=>renderEntry(container, tab, e, i)); }catch(e){console.error(e)} }
+
+function renderEntry(container, tab, entry, idx){
+    const div = document.createElement('div'); div.className='entry';
+    if(entry.type==='image'){
+        const imgWrap = document.createElement('div'); imgWrap.style.display='flex'; imgWrap.style.flexDirection='column';
+        const img = document.createElement('img'); img.src = entry.content; img.style.maxWidth='100%'; img.style.borderRadius='8px';
+        imgWrap.appendChild(img);
+        const cap = document.createElement('div'); cap.style.marginTop='8px'; cap.className='muted'; cap.textContent = entry.caption || '';
+        imgWrap.appendChild(cap); div.appendChild(imgWrap);
+    }else{
+        const meta = document.createElement('div'); meta.style.flex='1'; meta.innerHTML = '<div style="font-weight:700">Text</div><div style="white-space:pre-wrap">'+entry.content+'</div>'; div.appendChild(meta);
+    }
+    const del = document.createElement('button'); del.className='btn small'; del.textContent='Delete'; del.onclick = ()=>{ removeEntry(tab, idx); };
+    div.appendChild(del); container.appendChild(div);
+}
+
+function saveEntry(tab, entry){ const key='entries_'+tab; const arr = JSON.parse(localStorage.getItem(key) || '[]'); arr.unshift(entry); localStorage.setItem(key, JSON.stringify(arr)); loadEntries(tab); }
+function removeEntry(tab, idx){ const key='entries_'+tab; const arr = JSON.parse(localStorage.getItem(key) || '[]'); arr.splice(idx,1); localStorage.setItem(key, JSON.stringify(arr)); loadEntries(tab); }
+
+function addText(tab){ const ta = document.getElementById('txt'+capitalize(tab)); if(!ta || !ta.value.trim()){ alert('Enter some text'); return; } saveEntry(tab, {type:'text', content:ta.value.trim(), ts:Date.now()}); ta.value=''; }
+
+function handleFile(ev, tab){ const f = ev.target.files[0]; if(!f) return; const reader = new FileReader(); reader.onload = ()=>{ saveEntry(tab, {type:'image', content:reader.result, caption:f.name, ts:Date.now()}); ev.target.value=''; }; reader.readAsDataURL(f); }
+
+function handleDataset(ev, tab){ const f = ev.target.files && ev.target.files[0]; if(!f) return; const reader = new FileReader(); reader.onload = ()=>{ try{ const arr = JSON.parse(reader.result); if(!Array.isArray(arr)) throw new Error('Invalid dataset'); arr.forEach(it=>{ if(it.type==='image' && it.content) saveEntry(tab, {type:'image', content: it.content, caption: it.caption || '', ts: Date.now()}); else if(it.type==='text' && it.content) saveEntry(tab, {type:'text', content: it.content, ts: Date.now()}); }); ev.target.value=''; alert('Dataset imported.'); }catch(e){ alert('Failed to import dataset: '+e.message); } }; reader.readAsText(f); }
+
+function capitalize(s){return s.charAt(0).toUpperCase()+s.slice(1);} 
+
+document.querySelectorAll('.tab[data-tab]').forEach(btn=>{ btn.addEventListener('click', ()=>{ showTab(btn.dataset.tab); }); });
+
+function downloadCpp(){ const code = document.getElementById('cppSample').textContent; const blob = new Blob([code], {type:'text/x-c++src'}); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download='sample.cpp'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url); }
+
+window.addEventListener('load', async ()=>{ 
+    // set default password 'Malik' for tabs if not already set (hidden)
+    try{
+        const defaultPwd = 'Malik';
+        const h = await sha256Hex(defaultPwd);
+        if(!localStorage.getItem('pw_graded')) localStorage.setItem('pw_graded', h);
+        if(!localStorage.getItem('pw_creative')) localStorage.setItem('pw_creative', h);
+    }catch(e){console.error(e)}
+    // ensure lock icon visible on protected tabs
+    document.querySelectorAll('.tab[data-tab]').forEach(btn=>{ if(btn.dataset.tab!=='home') btn.classList.add('locked'); });
+    activateTab('home');
+});
+
+// Run C++ remotely using Wandbox API (returns compiled program output)
+async function runCppOnline(){
+    const code = document.getElementById('cppSample').textContent;
+    // if caller provided stdin override, use it; otherwise gather from conv inputs (if present)
+    const nameField = document.getElementById('cppName');
+    const colorField = document.getElementById('cppColor');
+    let stdin = '';
+    if(window._convStdInOverride) stdin = window._convStdInOverride;
+    else if(nameField || colorField){
+        const name = (nameField||{value:''}).value || '';
+        const color = (colorField||{value:''}).value || '';
+        stdin = name + "\n" + color + "\n";
+    }
+    const outWrap = document.getElementById('cppOutput');
+    const outPre = document.getElementById('cppRunOutput');
+    outWrap.style.display = 'block'; outPre.textContent = 'Compiling...';
+    try{
+        const res = await fetch('https://wandbox.org/api/compile.json', {
+            method:'POST', headers:{'Content-Type':'application/json'},
+            body: JSON.stringify({
+                code: code,
+                compiler: 'gcc-head',
+                options: '-std=c++17 -O2',
+                stdin: stdin
+            })
+        });
+        if(!res.ok) throw new Error('Network error: '+res.status);
+        const data = await res.json();
+        const output = (data.program_output || '').trim() || (data.compiler_output || '').trim() || ('Exit status: '+(data.status || 'unknown'));
+        outPre.textContent = output || '(no output)';
+    }catch(e){ outPre.textContent = 'Run failed: '+e.message; }
+}
+
+// Conversation controls: ask step-by-step questions, collect answers, then run
+const convQuestions = ["Enter your name:", "What's your favorite color(s)?"];
+let convAnswers = [];
+let convStep = 0;
+
+const colorFacts = {
+    blue: "Did you know? Blue often feels calming — ultramarine used to be super expensive.",
+    red: "Red really stands out — it's been used since ancient times to show energy and warmth.",
+    green: "Green connects to nature and growth — many early pigments came from plants.",
+    purple: "Purple used to be rare and linked to royalty — fancy color!",
+    yellow: "Yellow feels sunny and bright — ancient artists mixed it from earth pigments.",
+    pink: "Pink feels playful — its meanings shifted a lot over time.",
+    orange: "Orange is named after the fruit; lively and warm!",
+    black: "Black gives strong contrast — great for drama and depth.",
+    white: "White reflects light and often symbolizes clarity or simplicity."
+};
+
+function nameFunFact(name){
+    const s = (name||'').trim(); if(!s) return "Nice name!";
+    const len = s.length; const vowels = (s.match(/[aeiou]/gi)||[]).length;
+    const first = s[0].toUpperCase(); const alphaPos = first.charCodeAt(0)-64;
+    if(s.toLowerCase() === s.toLowerCase().split('').reverse().join('')) return "Fun: your name's a palindrome — that's pretty neat!";
+    if(vowels > Math.floor(len/2)) return "Fun: your name has a nice vowel sound to it.";
+    return `Fun: your name has ${len} letters and starts with '${first}' (letter ${alphaPos}).`;
+}
+
+function appendConvMessage(who, text){
+    const wrap = document.getElementById('convMessages');
+    const el = document.createElement('div');
+    el.style.margin = '6px 0';
+    const label = who==='bot' ? "Aziza's Studio" : 'You';
+    el.innerHTML = '<strong style="display:block">'+label+'</strong><div>'+text.replace(/</g,'&lt;')+'</div>';
+    wrap.appendChild(el); wrap.scrollTop = wrap.scrollHeight;
+}
+
+function startConversation(){
+    convAnswers = []; convStep = 0;
+    document.getElementById('convMessages').innerHTML='';
+    appendConvMessage('bot', convQuestions[0]);
+    document.getElementById('convInput').focus();
+}
+
+document.addEventListener('click', (e)=>{
+    if(e.target && e.target.id==='convSubmit') handleConvSubmit();
+});
+
+document.getElementById('convInput').addEventListener('keydown', (e)=>{
+    if(e.key==='Enter') handleConvSubmit();
+});
+
+function handleConvSubmit(){
+    const inp = document.getElementById('convInput'); const v = inp.value.trim(); if(!v) return; appendConvMessage('user', v); convAnswers.push(v); inp.value='';
+    const stepIndex = convStep; convStep++;
+    if(stepIndex === 0){
+        // user just gave their name — friendly reply + name fun fact
+        appendConvMessage('bot', `Hey ${v}, nice to meet you! 😊`);
+        appendConvMessage('bot', nameFunFact(v));
+        // ask next question
+        appendConvMessage('bot', convQuestions[1]);
+        document.getElementById('convInput').focus();
+    }else if(stepIndex === 1){
+        // user answered favorite color(s)
+        const colorRaw = v.split(',')[0].trim();
+        const color = colorRaw.toLowerCase();
+        const fact = colorFacts[color] || "Colors can influence mood — interesting stuff!";
+        const name = convAnswers[0] || '';
+        appendConvMessage('bot', `${colorRaw} — that's cool, ${name}! ${fact} ✨`);
+        appendConvMessage('bot', 'Thanks for sharing — I reset the chat so you can try again.');
+        // reset after short pause so user can run again
+        setTimeout(()=>{ startConversation(); }, 6000);
+    }
+}
+
+// auto-start conversation when sample is visible
+startConversation();
+</script>
+</body>
+</html>
